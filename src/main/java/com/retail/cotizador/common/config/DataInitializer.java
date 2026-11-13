@@ -52,12 +52,12 @@ public class DataInitializer implements CommandLineRunner {
         if (empresaRepository.count() == 0) {
             log.info("Cargando empresa principal inicial...");
             Empresa empresa = Empresa.builder()
-                    .nombre("Retail Corporation")
-                    .razonSocial("RETAIL SERVICES EL SALVADOR S.A. DE C.V.")
-                    .nit("0614-010190-102-1")
-                    .telefono("2250-7700")
-                    .correo("contacto.sv@retail.com.sv")
-                    .direccion("Calle Los Bambúes, Col. San Benito, San Salvador")
+                    .nombre("Retail El Salvador")
+                    .razonSocial("RETAIL EL SALVADOR S.A. DE C.V.")
+                    .nit("0511-210820-102-0")
+                    .telefono("2263-2899")
+                    .correo("ventas.sv@retail.com.gt")
+                    .direccion("Condominio Altos del Paseo, Local N33, Colonia Escalon")
                     .activo(true)
                     .build();
             empresaRepository.save(empresa);
@@ -70,13 +70,13 @@ public class DataInitializer implements CommandLineRunner {
             log.info("Cargando sucursales iniciales...");
             Sucursal sucursal1 = Sucursal.builder()
                     .codigo("SUC_SV")
-                    .nombre("Retail El Salvador (Matriz)")
-                    .razonSocial("RETAIL SERVICES EL SALVADOR S.A. DE C.V.")
+                    .nombre("Retail El Salvador")
+                    .razonSocial("RETAIL EL SALVADOR S.A. DE C.V.")
                     .nombreComercial("RETAIL EL SALVADOR")
-                    .direccion("Calle Los Bambúes, Col. San Benito, San Salvador")
-                    .telefono("2250-7700")
-                    .correo("contacto.sv@retail.com.sv")
-                    .prefijoCotizacion("COT")
+                    .direccion("Condominio Altos del Paseo, Local N33, Colonia Escalon")
+                    .telefono("2263-2899")
+                    .correo("ventas.sv@retail.com.gt")
+                    .prefijoCotizacion("COT_SV")
                     .nombreFirmante("ING. ERICK RAMIREZ")
                     .cargoFirmante("GERENTE GENERAL")
                     .formaPagoPredeterminada("Crédito 30 días, Transferencia Bancaria o Cheque")
@@ -84,25 +84,7 @@ public class DataInitializer implements CommandLineRunner {
                     .empresaId(defaultEmpresaId)
                     .activo(true)
                     .build();
-
-            Sucursal sucursal2 = Sucursal.builder()
-                    .codigo("SUC_02")
-                    .nombre("Retail Sucursal 2 (Occidente)")
-                    .razonSocial("RETAIL SERVICES DE OCCIDENTE S.A. DE C.V.")
-                    .nombreComercial("RETAIL OCCIDENTE")
-                    .direccion("Av. Independencia Sur #45, Santa Ana")
-                    .telefono("2440-1100")
-                    .correo("ventas.occidente@retail.com.sv")
-                    .prefijoCotizacion("COT2")
-                    .nombreFirmante("LIC. CARLOS VALENCIA")
-                    .cargoFirmante("GERENTE DE SUCURSAL")
-                    .formaPagoPredeterminada("Contado contra entrega / Transferencia Bancaria")
-                    .notaPredeterminada("** IMPORTANTE ** Precios sujetos a confirmación de stock local en Santa Ana")
-                    .empresaId(defaultEmpresaId)
-                    .activo(true)
-                    .build();
-
-            sucursalRepository.saveAll(List.of(sucursal1, sucursal2));
+            sucursalRepository.save(sucursal1);
         }
 
         // Asegurar configuración en sucursales existentes
@@ -150,7 +132,7 @@ public class DataInitializer implements CommandLineRunner {
         log.info("Verificando y asegurando credenciales y sucursales de usuarios...");
 
         // 1. Asegurar Admin Global SaaS (ERAMIREZ) - Sin empresa ni sucursal fija
-        usuarioRepository.findByUsername("ERAMIREZ").ifPresentOrElse(u -> {
+        usuarioRepository.findByUsername("LVASQUEZ").ifPresentOrElse(u -> {
             boolean mod = false;
             if (u.getPassword() == null || !u.getPassword().startsWith("$2a$")) {
                 u.setPassword(passwordEncoder.encode("admin123"));
@@ -171,11 +153,11 @@ public class DataInitializer implements CommandLineRunner {
             if (mod) usuarioRepository.save(u);
         }, () -> {
             usuarioRepository.save(Usuario.builder()
-                    .username("ERAMIREZ")
+                    .username("LVASQUEZ")
                     .password(passwordEncoder.encode("admin123"))
-                    .nombreCompleto("Ing. Erick Ramírez")
+                    .nombreCompleto("Ing. Luis Vásquez")
                     .cargo("Administrador SaaS")
-                    .correo("erick.ramirez@retail.com.gt")
+                    .correo("luis.vasquez@retail.com.gt")
                     .rol("ROLE_ADMIN")
                     .empresaId(null)
                     .sucursalId(null)
@@ -185,7 +167,7 @@ public class DataInitializer implements CommandLineRunner {
 
         // 2. Asegurar Gerente General de Empresa (GGENERAL01)
         Long defaultEmpresaId = empresaRepository.findAll().stream().findFirst().map(Empresa::getId).orElse(1L);
-        usuarioRepository.findByUsername("GGENERAL01").ifPresentOrElse(u -> {
+        usuarioRepository.findByUsername("ERAMIREZ").ifPresentOrElse(u -> {
             boolean mod = false;
             if (u.getPassword() == null || !u.getPassword().startsWith("$2a$")) {
                 u.setPassword(passwordEncoder.encode("gerente123"));
@@ -202,11 +184,11 @@ public class DataInitializer implements CommandLineRunner {
             if (mod) usuarioRepository.save(u);
         }, () -> {
             usuarioRepository.save(Usuario.builder()
-                    .username("GGENERAL01")
+                    .username("ERAMIREZ")
                     .password(passwordEncoder.encode("gerente123"))
-                    .nombreCompleto("Ing. Roberto Sandoval")
+                    .nombreCompleto("Ing. Erick Ramírez")
                     .cargo("Gerente General")
-                    .correo("roberto.sandoval@retail.com.sv")
+                    .correo("gerencia@retail.com.gt")
                     .rol("ROLE_GERENTE_GENERAL")
                     .empresaId(defaultEmpresaId)
                     .sucursalId(null)
@@ -214,42 +196,9 @@ public class DataInitializer implements CommandLineRunner {
                     .build());
         });
 
-        // 3. Asegurar Gerente Sucursal 2 (CVALENCIA)
-        usuarioRepository.findByUsername("CVALENCIA").ifPresentOrElse(u -> {
-            boolean mod = false;
-            if (u.getPassword() == null || !u.getPassword().startsWith("$2a$")) {
-                u.setPassword(passwordEncoder.encode("gerente123"));
-                mod = true;
-            }
-            if (u.getEmpresaId() == null) {
-                u.setEmpresaId(defaultEmpresaId);
-                mod = true;
-            }
-            if (u.getSucursalId() == null) {
-                u.setSucursalId(2L);
-                mod = true;
-            }
-            if (!"ROLE_GERENTE_SUCURSAL".equals(u.getRol())) {
-                u.setRol("ROLE_GERENTE_SUCURSAL");
-                mod = true;
-            }
-            if (mod) usuarioRepository.save(u);
-        }, () -> {
-            usuarioRepository.save(Usuario.builder()
-                    .username("CVALENCIA")
-                    .password(passwordEncoder.encode("gerente123"))
-                    .nombreCompleto("Lic. Carlos Valencia")
-                    .cargo("Gerente de Sucursal")
-                    .correo("carlos.valencia@retail.com.sv")
-                    .rol("ROLE_GERENTE_SUCURSAL")
-                    .empresaId(defaultEmpresaId)
-                    .sucursalId(2L)
-                    .activo(true)
-                    .build());
-        });
-
+        
         // 3. Asegurar Ejecutivo Ventas Matriz (VENTASSR001)
-        usuarioRepository.findByUsername("VENTASSR001").ifPresentOrElse(u -> {
+        usuarioRepository.findByUsername("LESQUIVEL").ifPresentOrElse(u -> {
             boolean mod = false;
             if (u.getPassword() == null || !u.getPassword().startsWith("$2a$")) {
                 u.setPassword(passwordEncoder.encode("ventas123"));
@@ -262,9 +211,9 @@ public class DataInitializer implements CommandLineRunner {
             if (mod) usuarioRepository.save(u);
         }, () -> {
             usuarioRepository.save(Usuario.builder()
-                    .username("VENTASSR001")
+                    .username("LESQUIVEL")
                     .password(passwordEncoder.encode("ventas123"))
-                    .nombreCompleto("Ejecutivo Ventas Retail SV")
+                    .nombreCompleto("Lily Esquivel")
                     .cargo("Ejecutivo de Ventas")
                     .correo("ventas.sv@retail.com.gt")
                     .rol("ROLE_VENTAS")
@@ -273,31 +222,7 @@ public class DataInitializer implements CommandLineRunner {
                     .build());
         });
 
-        // 4. Asegurar Ejecutivo Ventas Sucursal 2 (VENTASOCC01)
-        usuarioRepository.findByUsername("VENTASOCC01").ifPresentOrElse(u -> {
-            boolean mod = false;
-            if (u.getPassword() == null || !u.getPassword().startsWith("$2a$")) {
-                u.setPassword(passwordEncoder.encode("ventas123"));
-                mod = true;
-            }
-            if (u.getSucursalId() == null) {
-                u.setSucursalId(2L);
-                mod = true;
-            }
-            if (mod) usuarioRepository.save(u);
-        }, () -> {
-            usuarioRepository.save(Usuario.builder()
-                    .username("VENTASOCC01")
-                    .password(passwordEncoder.encode("ventas123"))
-                    .nombreCompleto("Ejecutivo Ventas Occidente")
-                    .cargo("Ejecutivo de Ventas")
-                    .correo("ventas.occidente@retail.com.sv")
-                    .rol("ROLE_VENTAS")
-                    .sucursalId(2L)
-                    .activo(true)
-                    .build());
-        });
-
+       
         // 5. Asegurar y migrar roles y accesos de usuarios existentes
         usuarioRepository.findAll().forEach(u -> {
             boolean mod = false;
@@ -340,7 +265,7 @@ public class DataInitializer implements CommandLineRunner {
         boolean sucursal1TieneClientes = clienteRepository.findAll().stream()
                 .anyMatch(c -> Long.valueOf(1L).equals(c.getSucursalId()));
         if (!sucursal1TieneClientes) {
-            log.info("Cargando clientes iniciales para Sucursal 1 (Matriz)...");
+            log.info("Cargando clientes iniciales para Sucursal...");
             clienteRepository.saveAll(List.of(
                     Cliente.builder()
                             .razonSocial("ALIMENTOS Y TURISMO SA DE CV")
@@ -375,43 +300,6 @@ public class DataInitializer implements CommandLineRunner {
             ));
         }
 
-        boolean sucursal2TieneClientes = clienteRepository.findAll().stream()
-                .anyMatch(c -> Long.valueOf(2L).equals(c.getSucursalId()));
-        if (!sucursal2TieneClientes) {
-            log.info("Cargando clientes iniciales para Sucursal 2 (Occidente)...");
-            clienteRepository.saveAll(List.of(
-                    Cliente.builder()
-                            .razonSocial("AGROINDUSTRIAS DE OCCIDENTE SA DE CV")
-                            .nombreComercial("AGRO OCCIDENTE")
-                            .contactoPrincipal("Ing. Roberto Salguero")
-                            .telefono("2447-8899")
-                            .correo("compras@agrooccidente.com.sv")
-                            .direccion("Santa Ana, El Salvador")
-                            .sucursalId(2L)
-                            .activo(true)
-                            .build(),
-                    Cliente.builder()
-                            .razonSocial("BENEFICIO EL MOLINO SA DE CV")
-                            .nombreComercial("CAFES DE SANTA ANA")
-                            .contactoPrincipal("Licda. Claudia Méndez")
-                            .telefono("2440-5522")
-                            .correo("adquisiciones@elmolino.com.sv")
-                            .direccion("Carretera a Metapán Km 66, Santa Ana")
-                            .sucursalId(2L)
-                            .activo(true)
-                            .build(),
-                    Cliente.builder()
-                            .razonSocial("HOTEL Y RESTAURANTE CASABLANCA SA DE CV")
-                            .nombreComercial("HOTEL CASABLANCA OCCIDENTE")
-                            .contactoPrincipal("Arq. Fernando Castaneda")
-                            .telefono("2441-9900")
-                            .correo("gerencia@hotelcasablanca.sv")
-                            .direccion("Boulevard Los 44, Santa Ana")
-                            .sucursalId(2L)
-                            .activo(true)
-                            .build()
-            ));
-        }
     }
 
     private void inicializarEquipos() {
@@ -473,43 +361,6 @@ public class DataInitializer implements CommandLineRunner {
             ));
         }
 
-        boolean sucursal2TieneEquipos = equipoRepository.findAll().stream()
-                .anyMatch(e -> Long.valueOf(2L).equals(e.getSucursalId()));
-        if (!sucursal2TieneEquipos) {
-            log.info("Cargando catálogo maestro inicial de equipos para Sucursal 2 (Occidente)...");
-            equipoRepository.saveAll(List.of(
-                    Equipo.builder()
-                            .descripcion("IMPRESORA FISCAL EPSON TM-T88VI DUAL OCCIDENTE")
-                            .partNumber("C31CE94061")
-                            .caracteristicas("• Impresión térmica de recibos de alta velocidad (350 mm/s)\n• Conexión simultánea USB, Ethernet y Serial\n• Corte automático de papel")
-                            .precioReferencial(new BigDecimal("340.00"))
-                            .tiempoEntregaPredeterminado("Stock Local Inmediato")
-                            .categoria("Impresoras Térmicas")
-                            .sucursalId(2L)
-                            .activo(true)
-                            .build(),
-                    Equipo.builder()
-                            .descripcion("LECTOR CODIGO DE BARRAS ZEBRA DS2208 OCCIDENTE")
-                            .partNumber("DS2208-SR7U2100AZW")
-                            .caracteristicas("• Escáner de mano 1D/2D con cable USB\n• Rango de lectura omnidireccional\n• Tolerancia a caídas de 1.5 m sobre concreto")
-                            .precioReferencial(new BigDecimal("145.00"))
-                            .tiempoEntregaPredeterminado("Stock Inmediato Santa Ana")
-                            .categoria("Lectores de Código de Barras")
-                            .sucursalId(2L)
-                            .activo(true)
-                            .build(),
-                    Equipo.builder()
-                            .descripcion("TERMINAL POS TACTIL TOUCH DYNAPOS 15 PULGADAS")
-                            .partNumber("DYNA-POS-15-J19")
-                            .caracteristicas("• Pantalla táctil capacitiva 15.6 pulgadas\n• Procesador Intel Celeron J1900\n• 4GB RAM DDR3L / 128GB SSD")
-                            .precioReferencial(new BigDecimal("780.00"))
-                            .tiempoEntregaPredeterminado("De 2 a 3 semanas")
-                            .categoria("Terminales POS")
-                            .sucursalId(2L)
-                            .activo(true)
-                            .build()
-            ));
-        }
     }
 
     private void asegurarSucursalEnRegistrosExistentes() {
