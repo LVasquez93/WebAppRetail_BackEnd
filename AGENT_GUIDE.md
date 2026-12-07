@@ -10,7 +10,7 @@ El backend de **WebAppRetail** es una API REST empresarial desarrollada para el 
 1. **Cotizaciones Comerciales**: Creación, correlativos automáticos, cálculo legal de impuestos (13% IVA), conversión legal de montos a letras y generación de PDF de alta fidelidad.
 2. **Multi-Sucursal / Multi-Empresa**: Soporte multi-tenant lógico donde cada sucursal tiene sus propios clientes, equipos, vendedores y membretes gráficos (cintillos y firmas).
 3. **Catálogos y Carga Masiva**: CRUD completo e importación transaccional por lotes (CSV/Excel) de Clientes y Equipos.
-4. **Control de Acceso Basado en Roles (RBAC)**: Autenticación JWT stateless con 3 niveles de privilegios: `ADMIN`, `GERENTE` y `VENTAS`.
+4. **Control de Acceso Basado en Roles (RBAC)**: Autenticación JWT stateless con jerarquía de 4 niveles (`ROLE_ADMIN`, `ROLE_GERENTE_GENERAL`, `ROLE_GERENTE_SUCURSAL`, `ROLE_VENTAS`) y permisos granulares dinámicos por usuario.
 
 ---
 
@@ -41,6 +41,8 @@ src/main/java/com/retail/cotizador/
 │   ├── config/
 │   │   ├── CorsConfig.java            # Configuración CORS con orígenes dinámicos
 │   │   └── DataInitializer.java       # Siembra y verificación inicial (usuarios y sucursales)
+│   ├── dto/
+│   │   └── PageResponseDto.java       # DTO genérico envolvente para respuestas paginadas
 │   ├── exception/
 │   │   ├── GlobalExceptionHandler.java# @RestControllerAdvice (400, 401, 403, 404, 500)
 │   │   └── ResourceNotFoundException.java
@@ -55,8 +57,8 @@ src/main/java/com/retail/cotizador/
 │   │   ├── SecurityConfig.java        # Reglas de autorización HTTP, PasswordEncoder, CORS Source
 │   │   └── UserPrincipal.java         # Implementación de UserDetails con empresaId y sucursalId
 │   └── service/
-│       ├── CustomUserDetailsService.java
 │       └── JwtService.java            # Generación y parseo de claims (id, rol, sucursalId, empresaId)
+│   # Nota: UserDetailsServiceImpl.java reside en auth/security/
 │
 ├── empresas/                          # Módulo 2: Multi-Empresas (SaaS Multi-Tenant)
 │   ├── controller/EmpresaController.java # CRUD /api/v1/empresas exclusivo para SuperAdmin (ROLE_ADMIN)
@@ -72,14 +74,26 @@ src/main/java/com/retail/cotizador/
 │   ├── repository/SucursalRepository.java
 │   └── service/SucursalService.java   # CRUD y eliminación lógica (soft-delete)
 │
-├── catalogos/                         # Módulo 4: Catálogos Compartidos y Carga Masiva
-│   ├── controller/
-│   │   ├── ClienteController.java
-│   │   ├── EquipoController.java
-│   │   └── UsuarioAdminController.java
-│   ├── dto/ (ClienteDto, EquipoDto, UsuarioDto)
-│   ├── entity/ (Cliente, Equipo)
-│   └── service/ (ClienteService, EquipoService, UsuarioAdminService)
+├── clientes/                          # Módulo 4a: Gestión de Clientes y Carga Masiva
+│   ├── controller/ClienteController.java
+│   ├── dto/ClienteDto.java
+│   ├── entity/Cliente.java
+│   ├── repository/ClienteRepository.java
+│   └── service/ClienteService.java
+│
+├── equipos/                           # Módulo 4b: Catálogo de Equipos y Carga Masiva
+│   ├── controller/EquipoController.java
+│   ├── dto/EquipoDto.java
+│   ├── entity/Equipo.java
+│   ├── repository/EquipoRepository.java
+│   └── service/EquipoService.java
+│
+├── usuarios/                          # Módulo 4c: Administración de Usuarios
+│   ├── controller/UsuarioController.java
+│   ├── dto/UsuarioDto.java
+│   ├── entity/Usuario.java
+│   ├── repository/UsuarioRepository.java
+│   └── service/UsuarioService.java
 │
 ├── rbac/                              # Módulo 5: Roles y Permisos Dinámicos (RBAC)
 │   ├── controller/RbacController.java # Endpoints /api/v1/rbac/matriz, /reset, /mis-permisos
@@ -349,5 +363,5 @@ Para añadir un nuevo módulo sin romper la arquitectura existente:
 1. **Crear nuevo paquete**: `com.retail.cotizador.{nuevo_modulo}`.
 2. **Reutilizar Entidades Maestras**: Relacionar las nuevas entidades con `Sucursal` (`sucursal_id`) y `Cliente` o `Equipo` de `catalogos`.
 3. **Seguridad**: Si se necesitan nuevos roles (ej. `ROLE_CONTADOR` o `ROLE_BODEGUERO`), agregarlos en `SecurityConfig.java` y en los `requestMatchers`.
-4. **Verificación**: Siempre ejecutar `mvn test` antes de hacer commit. Todas las 15 pruebas actuales deben mantenerse en verde.
+4. **Verificación**: Siempre ejecutar `mvn test` antes de hacer commit para mantener todas las pruebas unitarias y de integración en verde.
 
