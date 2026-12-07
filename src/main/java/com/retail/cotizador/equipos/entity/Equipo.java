@@ -44,6 +44,10 @@ public class Equipo {
     @Builder.Default
     private Boolean activo = true;
 
+    @Column(name = "requiere_serie", nullable = false)
+    @Builder.Default
+    private Boolean requiereSerie = false;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime fechaCreacion;
 
@@ -54,6 +58,9 @@ public class Equipo {
         }
         if (this.activo == null) {
             this.activo = true;
+        }
+        if (this.requiereSerie == null) {
+            this.requiereSerie = false;
         }
     }
 }

@@ -60,7 +60,12 @@ public class RbacService {
             new PermisoDefinicionDto("COTIZACIONES_CREAR", "Generar Nuevas Cotizaciones", "Emitir cotizaciones con cálculo automático de IVA", "Cotizaciones"),
             new PermisoDefinicionDto("COTIZACIONES_DESCARGAR_PDF", "Descargar PDFs Membretados", "Previsualizar y exportar cotizaciones oficiales en PDF", "Cotizaciones"),
 
-            // 6. Módulo Seguridad y RBAC
+            // 6. Módulo Inventario FIFO & Kardex Serializado (Solo lectura/auditoría; modificaciones exclusivas vía Facturación)
+            new PermisoDefinicionDto("INVENTARIO_VER", "Ver Existencias y Capas FIFO", "Consultar stock disponible y lotes FIFO por sede", "Inventario & Kardex"),
+            new PermisoDefinicionDto("KARDEX_VER", "Ver Kardex de Movimientos", "Auditar historial inmutable de entradas y salidas", "Inventario & Kardex"),
+            new PermisoDefinicionDto("SERIES_VER", "Rastrear Números de Serie", "Consultar estado e historial de series de equipos", "Inventario & Kardex"),
+
+            // 7. Módulo Seguridad y RBAC
             new PermisoDefinicionDto("RBAC_GESTIONAR", "Administrar Roles & RBAC", "Configurar matriz de permisos interactiva", "Seguridad & RBAC")
     );
 
@@ -73,6 +78,7 @@ public class RbacService {
                     "CLIENTES_VER", "CLIENTES_CREAR_EDITAR", "CLIENTES_ELIMINAR", "CLIENTES_IMPORTAR",
                     "EQUIPOS_VER", "EQUIPOS_CREAR_EDITAR", "EQUIPOS_ELIMINAR", "EQUIPOS_IMPORTAR",
                     "COTIZACIONES_VER_TODAS", "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF",
+                    "INVENTARIO_VER", "KARDEX_VER", "SERIES_VER",
                     "RBAC_GESTIONAR"
             ),
             "ROLE_GERENTE_GENERAL", List.of(
@@ -80,19 +86,22 @@ public class RbacService {
                     "USUARIOS_VER", "USUARIOS_CREAR_GERENTE", "USUARIOS_CREAR_VENTAS", "USUARIOS_EDITAR", "USUARIOS_ELIMINAR",
                     "CLIENTES_VER", "CLIENTES_CREAR_EDITAR", "CLIENTES_ELIMINAR", "CLIENTES_IMPORTAR",
                     "EQUIPOS_VER", "EQUIPOS_CREAR_EDITAR", "EQUIPOS_ELIMINAR", "EQUIPOS_IMPORTAR",
-                    "COTIZACIONES_VER_TODAS", "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF"
+                    "COTIZACIONES_VER_TODAS", "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF",
+                    "INVENTARIO_VER", "KARDEX_VER", "SERIES_VER"
             ),
             "ROLE_GERENTE_SUCURSAL", List.of(
                     "SUCURSALES_VER", "SUCURSALES_EDITAR",
                     "USUARIOS_VER", "USUARIOS_CREAR_VENTAS", "USUARIOS_EDITAR",
                     "CLIENTES_VER", "CLIENTES_CREAR_EDITAR", "CLIENTES_IMPORTAR",
                     "EQUIPOS_VER", "EQUIPOS_CREAR_EDITAR", "EQUIPOS_IMPORTAR",
-                    "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF"
+                    "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF",
+                    "INVENTARIO_VER", "KARDEX_VER", "SERIES_VER"
             ),
             "ROLE_VENTAS", List.of(
                     "CLIENTES_VER",
                     "EQUIPOS_VER",
-                    "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF"
+                    "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF",
+                    "INVENTARIO_VER", "SERIES_VER"
             )
     );
 

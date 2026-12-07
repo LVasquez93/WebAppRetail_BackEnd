@@ -115,6 +115,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/equipos/lote").hasAnyRole("ADMIN", "GERENTE_GENERAL", "GERENTE_SUCURSAL", "GERENTE")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/equipos/**").hasAnyRole("ADMIN", "GERENTE_GENERAL", "GERENTE")
 
+                        // Inventario FIFO & Kardex: solo lectura vía API; modificaciones exclusivas desde el módulo interno de Facturación
+                        .requestMatchers(HttpMethod.GET, "/api/v1/inventario/**").authenticated()
+
                         // Cotizaciones y lectura de clientes/equipos para el cotizador: cualquier autenticado (VENTAS, GERENTE, ADMIN)
                         .requestMatchers("/api/v1/cotizaciones/**").authenticated()
                         .requestMatchers("/api/v1/clientes/**").authenticated()
