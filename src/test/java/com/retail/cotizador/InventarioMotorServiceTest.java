@@ -5,14 +5,17 @@ import com.retail.cotizador.equipos.repository.EquipoRepository;
 import com.retail.cotizador.inventario.dto.EntradaFacturaRequest;
 import com.retail.cotizador.inventario.dto.ReversionFacturaRequest;
 import com.retail.cotizador.inventario.dto.SalidaFacturaRequest;
+import com.retail.cotizador.inventario.dto.SerieHistorialDto;
 import com.retail.cotizador.inventario.entity.*;
 import com.retail.cotizador.inventario.repository.EquipoSerieRepository;
 import com.retail.cotizador.inventario.repository.InventarioCapaFifoRepository;
 import com.retail.cotizador.inventario.repository.InventarioStockRepository;
+import com.retail.cotizador.inventario.service.InventarioConsultaService;
 import com.retail.cotizador.inventario.service.InventarioMotorService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -27,6 +30,9 @@ class InventarioMotorServiceTest {
 
     @Autowired
     private InventarioMotorService motorService;
+
+    @Autowired
+    private InventarioConsultaService consultaService;
 
     @Autowired
     private EquipoRepository equipoRepository;
@@ -184,5 +190,16 @@ class InventarioMotorServiceTest {
         EquipoSerie serieRevertida = serieRepository.findByEmpresaIdAndNumeroSerie(1L, s1).orElseThrow();
         assertEquals(EstadoSerie.DISPONIBLE, serieRevertida.getEstado());
         assertNull(serieRevertida.getFacturaVentaId());
+
+        // Verificar consultas paginadas e historial de serie (Fase 2)
+        var stockPage = consultaService.consultarStock(1L, 1L, false, "ZD220", PageRequest.of(0, 10));
+        assertFalse(stockPage.isEmpty());
+
+        var kardexPage = consultaService.consultarKardex(1L, 1L, impresora.getId(), null, null, null, s1, PageRequest.of(0, 10));
+        assertEquals(3, kardexPage.getTotalElements());
+
+        SerieHistorialDto historial = consultaService.consultarHistorialSerie(1L, 1L, s1);
+        assertEquals(s1, historial.getSerie().getNumeroSerie());
+        assertEquals(3, historial.getMovimientos().size());
     }
 }

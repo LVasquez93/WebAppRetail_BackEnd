@@ -102,7 +102,16 @@ src/main/java/com/retail/cotizador/
 │   ├── repository/RolPermisoConfigRepository.java
 │   └── service/RbacService.java       # Catálogo de permisos, defaults y cálculo de herencia en cascada
 │
-└── cotizaciones/                      # Módulo 6: Emisión de Cotizaciones y Motor PDF
+├── inventario/                        # Módulo 6: Inventario FIFO + Kardex Serializado
+│   ├── controller/InventarioController.java # Endpoints GET paginados de solo lectura (/api/v1/inventario/**)
+│   ├── dto/                           # Stock, Capas, Kardex, Series, SerieHistorial y comandos de Facturación
+│   ├── entity/                        # InventarioCapaFifo, InventarioStock, EquipoSerie, KardexMovimiento + Enums
+│   ├── repository/                    # Consultas FIFO ordenadas, filtros paginados y unicidad de series
+│   └── service/
+│       ├── InventarioMotorService.java    # Único punto transaccional que muta stock/FIFO/Kardex (vía Facturación)
+│       └── InventarioConsultaService.java # Consultas paginadas de solo lectura e historial de series
+│
+└── cotizaciones/                      # Módulo 7: Emisión de Cotizaciones y Motor PDF
     ├── controller/CotizacionController.java
     ├── dto/ (CotizacionRequestDto, CotizacionResponseDto, ItemDto)
     ├── entity/
