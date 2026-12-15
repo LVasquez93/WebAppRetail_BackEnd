@@ -111,7 +111,14 @@ src/main/java/com/retail/cotizador/
 │       ├── InventarioMotorService.java    # Único punto transaccional que muta stock/FIFO/Kardex (vía Facturación)
 │       └── InventarioConsultaService.java # Consultas paginadas de solo lectura e historial de series
 │
-└── cotizaciones/                      # Módulo 7: Emisión de Cotizaciones y Motor PDF
+├── facturacion/                       # Módulo 7: Facturación Electrónica DTE (El Salvador)
+│   ├── controller/FacturaController.java  # /api/v1/facturas/** (Venta, Compra, NC, Invalidación, PDF/JSON)
+│   ├── dto/                               # FacturaDto, FacturaVentaRequestDto, FacturaCompraRequestDto, etc.
+│   ├── entity/                            # Factura, ItemFactura, DteBitacoraTransmision, TipoDte, EstadoDte
+│   ├── repository/                        # FacturaRepository, DteBitacoraTransmisionRepository
+│   └── service/                           # FacturacionService, FacturacionCalculoService, DteJsonBuilderService, MhDteTransmisionAdapter, DtePdfService
+│
+└── cotizaciones/                      # Módulo 8: Emisión de Cotizaciones y Motor PDF
     ├── controller/CotizacionController.java
     ├── dto/ (CotizacionRequestDto, CotizacionResponseDto, ItemDto)
     ├── entity/

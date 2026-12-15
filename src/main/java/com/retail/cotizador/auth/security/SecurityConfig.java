@@ -115,6 +115,14 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/equipos/lote").hasAnyRole("ADMIN", "GERENTE_GENERAL", "GERENTE_SUCURSAL", "GERENTE")
                         .requestMatchers(HttpMethod.DELETE, "/api/v1/equipos/**").hasAnyRole("ADMIN", "GERENTE_GENERAL", "GERENTE")
 
+                        // Facturación Electrónica (DTE): lectura y ventas para autenticados; compras, notas de crédito e invalidaciones para roles autorizados
+                        .requestMatchers(HttpMethod.GET, "/api/v1/facturas/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/facturas/venta").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/facturas/compra").hasAnyRole("ADMIN", "GERENTE_GENERAL", "GERENTE_SUCURSAL", "GERENTE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/facturas/*/nota-credito").hasAnyRole("ADMIN", "GERENTE_GENERAL", "GERENTE_SUCURSAL", "GERENTE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/facturas/*/invalidar").hasAnyRole("ADMIN", "GERENTE_GENERAL", "GERENTE")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/facturas/*/reintentar-mh").authenticated()
+
                         // Inventario FIFO & Kardex: solo lectura vía API; modificaciones exclusivas desde el módulo interno de Facturación
                         .requestMatchers(HttpMethod.GET, "/api/v1/inventario/**").authenticated()
 

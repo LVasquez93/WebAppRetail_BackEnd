@@ -24,6 +24,23 @@ public class Empresa {
     @Column(length = 30)
     private String nit;
 
+    @Column(length = 20)
+    private String nrc;
+
+    @Column(name = "cod_actividad_economica", length = 10)
+    private String codActividadEconomica;
+
+    @Column(name = "desc_actividad_economica", length = 150)
+    private String descActividadEconomica;
+
+    @Column(name = "gran_contribuyente")
+    @Builder.Default
+    private Boolean granContribuyente = false;
+
+    @Column(name = "ambiente_dte", length = 2)
+    @Builder.Default
+    private String ambienteDte = "00"; // 00 = Pruebas, 01 = Producción
+
     @Column(length = 50)
     private String telefono;
 

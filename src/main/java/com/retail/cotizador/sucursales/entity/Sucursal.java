@@ -102,6 +102,26 @@ public class Sucursal {
     @Builder.Default
     private Boolean mostrarIvaDesglosado = true;
 
+    @Column(name = "tipo_establecimiento", length = 2)
+    @Builder.Default
+    private String tipoEstablecimiento = "02";
+
+    @Column(name = "cod_estable_mh", length = 4)
+    @Builder.Default
+    private String codEstableMh = "M001";
+
+    @Column(name = "cod_punto_venta_mh", length = 4)
+    @Builder.Default
+    private String codPuntoVentaMh = "P001";
+
+    @Column(name = "departamento_codigo", length = 2)
+    @Builder.Default
+    private String departamentoCodigo = "06";
+
+    @Column(name = "municipio_codigo", length = 2)
+    @Builder.Default
+    private String municipioCodigo = "14";
+
     @Column(nullable = false)
     @Builder.Default
     private Boolean activo = true;

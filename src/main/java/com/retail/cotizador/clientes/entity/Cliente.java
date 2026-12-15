@@ -33,6 +33,27 @@ public class Cliente {
     @Column(length = 255)
     private String direccion;
 
+    @Column(length = 20)
+    private String nit;
+
+    @Column(length = 15)
+    private String dui;
+
+    @Column(length = 20)
+    private String nrc;
+
+    @Column(name = "cod_actividad_economica", length = 10)
+    private String codActividadEconomica;
+
+    @Column(name = "desc_actividad_economica", length = 150)
+    private String descActividadEconomica;
+
+    @Column(name = "departamento_codigo", length = 2)
+    private String departamentoCodigo;
+
+    @Column(name = "municipio_codigo", length = 2)
+    private String municipioCodigo;
+
     @Column(name = "empresa_id")
     private Long empresaId;
 

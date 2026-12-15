@@ -65,7 +65,15 @@ public class RbacService {
             new PermisoDefinicionDto("KARDEX_VER", "Ver Kardex de Movimientos", "Auditar historial inmutable de entradas y salidas", "Inventario & Kardex"),
             new PermisoDefinicionDto("SERIES_VER", "Rastrear Números de Serie", "Consultar estado e historial de series de equipos", "Inventario & Kardex"),
 
-            // 7. Módulo Seguridad y RBAC
+            // 7. Módulo Facturación Electrónica (DTE)
+            new PermisoDefinicionDto("FACTURAS_VER_TODAS", "Ver Todas las Facturas DTE", "Consultar documentos tributarios de todas las sucursales", "Facturación Electrónica DTE"),
+            new PermisoDefinicionDto("FACTURAS_VER_PROPIA", "Ver Facturas Sede Propia", "Consultar documentos tributarios de la sucursal asignada", "Facturación Electrónica DTE"),
+            new PermisoDefinicionDto("FACTURAS_EMITIR_VENTA", "Emitir DTE de Venta (01/03)", "Emitir y transmitir Facturas y CCF descontando inventario FIFO", "Facturación Electrónica DTE"),
+            new PermisoDefinicionDto("FACTURAS_REGISTRAR_COMPRA", "Registrar Facturas de Compra", "Ingresar lotes FIFO y números de serie desde compras", "Facturación Electrónica DTE"),
+            new PermisoDefinicionDto("FACTURAS_NOTA_CREDITO", "Emitir Notas de Crédito (05)", "Emitir DTE-05 revirtiendo existencias y seriales", "Facturación Electrónica DTE"),
+            new PermisoDefinicionDto("FACTURAS_INVALIDAR", "Invalidar DTE ante MH", "Ejecutar eventos de invalidación y reversión en Kardex", "Facturación Electrónica DTE"),
+
+            // 8. Módulo Seguridad y RBAC
             new PermisoDefinicionDto("RBAC_GESTIONAR", "Administrar Roles & RBAC", "Configurar matriz de permisos interactiva", "Seguridad & RBAC")
     );
 
@@ -79,6 +87,7 @@ public class RbacService {
                     "EQUIPOS_VER", "EQUIPOS_CREAR_EDITAR", "EQUIPOS_ELIMINAR", "EQUIPOS_IMPORTAR",
                     "COTIZACIONES_VER_TODAS", "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF",
                     "INVENTARIO_VER", "KARDEX_VER", "SERIES_VER",
+                    "FACTURAS_VER_TODAS", "FACTURAS_VER_PROPIA", "FACTURAS_EMITIR_VENTA", "FACTURAS_REGISTRAR_COMPRA", "FACTURAS_NOTA_CREDITO", "FACTURAS_INVALIDAR",
                     "RBAC_GESTIONAR"
             ),
             "ROLE_GERENTE_GENERAL", List.of(
@@ -87,7 +96,8 @@ public class RbacService {
                     "CLIENTES_VER", "CLIENTES_CREAR_EDITAR", "CLIENTES_ELIMINAR", "CLIENTES_IMPORTAR",
                     "EQUIPOS_VER", "EQUIPOS_CREAR_EDITAR", "EQUIPOS_ELIMINAR", "EQUIPOS_IMPORTAR",
                     "COTIZACIONES_VER_TODAS", "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF",
-                    "INVENTARIO_VER", "KARDEX_VER", "SERIES_VER"
+                    "INVENTARIO_VER", "KARDEX_VER", "SERIES_VER",
+                    "FACTURAS_VER_TODAS", "FACTURAS_VER_PROPIA", "FACTURAS_EMITIR_VENTA", "FACTURAS_REGISTRAR_COMPRA", "FACTURAS_NOTA_CREDITO", "FACTURAS_INVALIDAR"
             ),
             "ROLE_GERENTE_SUCURSAL", List.of(
                     "SUCURSALES_VER", "SUCURSALES_EDITAR",
@@ -95,13 +105,15 @@ public class RbacService {
                     "CLIENTES_VER", "CLIENTES_CREAR_EDITAR", "CLIENTES_IMPORTAR",
                     "EQUIPOS_VER", "EQUIPOS_CREAR_EDITAR", "EQUIPOS_IMPORTAR",
                     "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF",
-                    "INVENTARIO_VER", "KARDEX_VER", "SERIES_VER"
+                    "INVENTARIO_VER", "KARDEX_VER", "SERIES_VER",
+                    "FACTURAS_VER_PROPIA", "FACTURAS_EMITIR_VENTA", "FACTURAS_REGISTRAR_COMPRA", "FACTURAS_NOTA_CREDITO"
             ),
             "ROLE_VENTAS", List.of(
                     "CLIENTES_VER",
                     "EQUIPOS_VER",
                     "COTIZACIONES_VER_PROPIA", "COTIZACIONES_CREAR", "COTIZACIONES_DESCARGAR_PDF",
-                    "INVENTARIO_VER", "SERIES_VER"
+                    "INVENTARIO_VER", "SERIES_VER",
+                    "FACTURAS_VER_PROPIA", "FACTURAS_EMITIR_VENTA"
             )
     );
 
